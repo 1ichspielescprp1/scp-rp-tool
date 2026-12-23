@@ -15,12 +15,10 @@ Zeichen und Ideen der SCP Foundation: https://scpwiki.com und Autoren.
 Lizenz, auch für dieses Icon: CC BY-SA 3.0
 https://creativecommons.org/licenses/by-sa/3.0/
 
-AUSSEHEN DER FELDER ÜBER DEM SPIEL
-Nach chattune: https://github.com/KingF-Sigma/chattune
+
 
 MIT License
 
-Copyright (c) 2026 KingF-Sigma
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
