@@ -1,0 +1,78 @@
+﻿SCP-RP-TOOL
+===========
+
+Zählt mit, was du beim Durchsuchen findest.
+Zeigt dir deine Chancen, eine Karte und den Weg.
+
+Für Garry's Mod, SCP-RP. Windows 10 oder 11.
+
+
+START
+-----
+1. Ordner auf deinen PC legen. ZIP vorher entpacken.
+2. SCP-RP-Tool.exe öffnen.
+3. Beim Spielen offen lassen.
+
+Windows warnt beim ersten Mal?
+Das Programm ist nicht signiert.
+Nur öffnen, wenn du dem Absender vertraust:
+"Weitere Informationen" > "Trotzdem ausführen".
+
+
+EINMAL EINRICHTEN
+-----------------
+- Einmal auf dem Server gewesen sein.
+  Dann ist die Karte auf deinem PC.
+- Tool öffnen, danach GMod neu starten.
+  Dann kennt das Tool deine Position.
+- GMod im Fenster oder randlos spielen.
+  Sonst siehst du die Felder über dem Spiel nicht.
+
+
+SO GEHT'S
+---------
+Durchsuchen   Balken voll laufen lassen.
+              Item kurz anschauen. Fertig.
+Item fehlt?   Links auf "Verlauf". Anklicken, was es war.
+Falsche Zone? Auf der Karte oben links ändern.
+
+
+MENÜ
+----
+Karte         Wo du bist. Wo du gesucht hast.
+Navi          Orte merken. Weg zeigen lassen.
+Chancen       Was du wie oft findest.
+Verlauf       Alle Suchen.
+Waffen        Beste Aufsätze.
+Timer         Suchen, NLR, Breach, andere SCPs.
+Wege          Deinen Weg aufzeichnen.
+Mitlesen      Was das Tool mitliest.
+Teilen        Funde mit Freunden zusammenlegen.
+Einstellungen Aussehen, Fenster, Speicher.
+
+
+ORT MERKEN
+----------
+Im Spiel hinstellen. Strg + Alt + O drücken.
+Namen später unter "Navi" eintragen.
+
+
+UPDATES
+-------
+Kommen von selbst beim Öffnen.
+Deine Funde bleiben.
+Version: links oben.
+
+
+GUT ZU WISSEN
+-------------
+- Liest nur den Bildschirm und Dateien auf deinem PC.
+- Kein Zugriff auf den Spielspeicher. Keine Tasten im Spiel.
+- Sucht beim Start nach Updates (bei GitHub).
+  Sonst geht nichts ins Internet.
+- Schreibt cl_showpos 1 in die autoexec.cfg von GMod.
+  Ausschalten: Mitlesen > Position immer an.
+- Deine Funde liegen im Ordner "Daten".
+  Kopie: Dokumente > SCP-RP-Tool-Kopien.
+- Tool weitergeben? Ohne den Ordner "Daten".
+- Erlaubt dein Server das? Frag einen Admin.
