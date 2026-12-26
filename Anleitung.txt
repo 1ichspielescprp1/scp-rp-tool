@@ -45,10 +45,32 @@ Chancen       Was du wie oft findest.
 Verlauf       Alle Suchen.
 Waffen        Beste Aufsätze.
 Timer         Suchen, NLR, Breach, andere SCPs.
+FPS und Ping  Eigene Anzeige über dem Spiel.
 Wege          Deinen Weg aufzeichnen.
 Mitlesen      Was das Tool mitliest.
 Teilen        Funde mit Freunden zusammenlegen.
 Einstellungen Aussehen, Fenster, Speicher.
+
+
+ZWEI PROGRAMME
+--------------
+SCP-RP-Tool.exe          Alles, mit großem Fenster.
+SCP-RP-Tool Ingame.exe   Nur Menü und Anzeigen im Spiel.
+                         Klick in der Taskleiste oder Pos1.
+Beide nutzen dieselben Funde. Es läuft immer nur eins,
+das andere geht von selbst zu.
+
+
+MENÜ IM SPIEL
+-------------
+Pos1 drücken: Menü und Maus sind da.
+Nochmal Pos1 oder Esc: weiterspielen.
+GMod muss randlos oder im Fenster laufen.
+Andere Taste: Einstellungen > Menü im Spiel.
+Fenster kannst du verschieben.
+Menü soll stehen bleiben, während du spielst?
+Im Menü: Optionen > "Offen lassen beim Spielen".
+Pos1 wechselt dann, Esc schließt.
 
 
 ORT MERKEN
@@ -56,20 +78,55 @@ ORT MERKEN
 Im Spiel hinstellen. Strg + Alt + O drücken.
 Namen später unter "Navi" eintragen.
 
+ITEMS VON SELBST ERKENNEN
+-------------------------
+Einstellungen > Items erkennen > "Laden".
+Eine kostenlose KI, die auf deinem PC läuft.
+Einmal 1,6 GB. Danach ohne Internet.
+Ohne starke Grafikkarte dauert ein Fund länger.
+
+
+DISCORD
+-------
+Einstellungen > Discord > "Link einfügen".
+Den Link macht Discord: Channel bearbeiten,
+Integrationen, Webhooks, neuer Webhook, Link kopieren.
+Jede Meldung hat einen eigenen Schalter.
+Nimm einen privaten Channel. Wer live mitliest,
+weiß im Spiel sonst Dinge, die er nicht wissen darf.
+
 
 UPDATES
 -------
 Kommen von selbst beim Öffnen.
+An oder aus: Einstellungen > Updates.
 Deine Funde bleiben.
 Version: links oben.
+
+
+NEU
+---
+- Menü im Spiel: Pos1 drücken.
+- Spickzettel: SCPs, Ränge, CI und SH.
+- Anderer Server: Das Tool macht Pause.
+- Album: Fotos deiner Funde. Klick macht groß,
+  Mausrad geht weiter rein.
+- Vergleich: Chancen vor und nach einem Update.
+- Code-Uhr: wie lange der Code schon gilt.
+- Discord: ein Bericht nach der Runde.
+- 5 Layouts: Einstellungen > Aussehen.
 
 
 GUT ZU WISSEN
 -------------
 - Liest nur den Bildschirm und Dateien auf deinem PC.
 - Kein Zugriff auf den Spielspeicher. Keine Tasten im Spiel.
-- Sucht beim Start nach Updates (bei GitHub).
-  Sonst geht nichts ins Internet.
+- Ins Internet geht es nur dafür:
+  Updates (GitHub), Map und Ping (Spielserver),
+  KI laden (Hugging Face, GitHub) und Discord,
+  wenn du es einrichtest.
+- Vom Server getrennt? Dann gehen die Felder aus.
+- Neue Map? Die Karte wechselt von selbst.
 - Schreibt cl_showpos 1 in die autoexec.cfg von GMod.
   Ausschalten: Mitlesen > Position immer an.
 - Deine Funde liegen im Ordner "Daten".
