@@ -98,6 +98,12 @@ Deine Funde bleiben.
 Version: links oben.
 
 
+NEU IN 1.6
+----------
++ Menü im Spiel: "Von Hand eintragen" steht fest
+  über der Liste und rutscht nicht mehr weg.
+
+
 NEU IN 1.5
 ----------
 + Wegpunkte neu geprüft. Bei SCP-173 geht der Weg

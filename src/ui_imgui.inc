@@ -54,14 +54,14 @@ private:
             if (ganz > 7 && imKnopf(imAlle_ ? "Weniger" : u8(L"Alle " + z((int)ganz) + L" zeigen").c_str())) imAlle_ = !imAlle_;
         }
         if (IG::CollapsingHeader(E("Letzte Suchen"), ImGuiTreeNodeFlags_DefaultOpen)) {
-            const int zahl = (int)buch.liste.size(); const float hoch = std::max(150 * k, std::min(IG::GetContentRegionAvail().y - (imWahl_ > 0 ? 260 : 40) * k, 420 * k));
+            if (imKnopf("Von Hand eintragen")) { vonHand(); imNimm(wahl); } if (geloescht) { IG::SameLine(); if (imKnopf("Löschen rückgängig")) { zurueck(); imNimm(wahl); } } // steht ueber der Liste, damit er beim Loeschen nicht verrutscht
+            const int zahl = (int)buch.liste.size(); const float hoch = std::max(150 * k, std::min(IG::GetContentRegionAvail().y - (imWahl_ > 0 ? 228 : 8) * k, 420 * k));
             if (imTabelle("suchen", 4, ImGuiTableFlags_ScrollY, { 0, hoch })) {
                 IG::TableSetupScrollFreeze(0, 1); IG::TableSetupColumn(E("Zeit"), ImGuiTableColumnFlags_WidthFixed, 104 * k); IG::TableSetupColumn(E("Ort")); IG::TableSetupColumn(E("Zone")); IG::TableSetupColumn(E("Item")); IG::TableHeadersRow();
                 ImGuiListClipper c; c.Begin(zahl); while (c.Step()) for (int i = c.DisplayStart; i < c.DisplayEnd; i++) { auto& s = buch.liste[zahl - 1 - i]; IG::TableNextRow(); IG::TableNextColumn(); IG::PushID(i); const auto t = u8(Buch::zeitText(s.id, false)); if (IG::Selectable(E(t.c_str()), imWahl_ == s.id, ImGuiSelectableFlags_SpanAllColumns)) imNimm(imWahl_ == s.id ? 0 : s.id); if (i < 3) imMerk(("Zeile " + std::to_string(i)).c_str()); IG::PopID();
                     imZelle(s.ort); imZelle(s.zone.empty() || s.zone == L"?" ? L"-" : s.zone); const bool f = s.erg == Erg::Fund; imZelle(f ? s.item.empty() ? L"Fund, Name fehlt" : s.item : Buch::ergText(s.erg), !f); }
                 IG::EndTable();
             }
-            if (imKnopf("Von Hand eintragen")) { vonHand(); imNimm(wahl); } if (geloescht) { IG::SameLine(); if (imKnopf("Löschen rückgängig")) { zurueck(); imNimm(wahl); } }
             if (auto* s = imWahl_ > 0 ? buch.finde(imWahl_) : nullptr) imEine(*s); else imWahl_ = -1;
         }
     }
