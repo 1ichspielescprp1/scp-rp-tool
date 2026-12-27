@@ -1,0 +1,30 @@
+    // Lupe fuer die Fotos und Seite "Vergleich". Wird in die Klasse App eingebunden.
+public:
+    Zeit lupe_ = 0; float lupeZ_ = 1, lupeX_ = 0, lupeY_ = 0; // Foto ueber dem ganzen Fenster, Verschiebung in Punkten
+private:
+    // ---- Lupe: Foto ueber dem ganzen Fenster. Klick und Mausrad vergroessern, Ziehen verschiebt. ----
+    R4 lupeR_{ 0, 0, 0, 0 };
+    void oeffneLupe(Zeit id) { lupe_ = id; lupeZ_ = 1; lupeX_ = lupeY_ = 0; }
+    void lupenZeichen(const R4& q) { if (!drauf(q)) return; const R4 k{ q.x + q.w - 40, q.y + 8, 32, 32 }; rund(k, 16, 0x000000, .55f); symbol(0xE8A3, k, 14, 0xFFFFFF); }
+    void lupeAn(float x, float y, float neu) { neu = std::clamp(neu, 1.f, 8.f); const float k = neu / lupeZ_, mx1 = B / 2, my1 = H / 2; lupeX_ = (x - mx1) - ((x - mx1) - lupeX_) * k; lupeY_ = (y - my1) - ((y - my1) - lupeY_) * k; lupeZ_ = neu; } // was unter der Maus liegt, bleibt dort
+    void maleLupe() {
+        if (!lupe_) return; auto* f = foto(lupe_); if (!f) { lupe_ = 0; return; } knopf_.clear(); regler_.clear(); rollFeld_.clear(); tab_.reset(); voll({ 0, 0, B, H }, 0x0B0B0D, .98f); const auto g = f->GetSize(); const float s1 = std::min((B - 48) / g.width, (H - 144) / g.height), w = g.width * s1 * lupeZ_, h = g.height * s1 * lupeZ_;
+        const float gx1 = std::max(0.f, (w - B) / 2), gy1 = std::max(0.f, (h - H) / 2); lupeX_ = std::clamp(lupeX_, -gx1, gx1); lupeY_ = std::clamp(lupeY_, -gy1, gy1); const R4 q{ B / 2 - w / 2 + lupeX_, H / 2 - h / 2 + lupeY_, w, h }; rt_->DrawBitmap(f, r(q), 1, D2D1_BITMAP_INTERPOLATION_MODE_LINEAR);
+        knopf({ 0, 0, B, H }, [this, q] { if (!q.in(mx, my)) { lupe_ = 0; return; } if (lupeZ_ > 7.5f) { lupeZ_ = 1; lupeX_ = lupeY_ = 0; } else lupeAn(mx, my, lupeZ_ * 2); }); knopf_.back().punkt = true;
+        const float lw = 188, lx = B / 2 - lw / 2, ly = H - 56; rund({ lx, ly, lw, 40 }, 20, 0x2C2C2E, .92f); auto k1 = [&](float x, UINT sy, std::function<void()> t) { const R4 k{ x, ly + 3, 34, 34 }; if (drauf(k)) rund(k, 17, 0xFFFFFF, .14f); symbol(sy, k, 14, 0xFFFFFF); knopf(k, std::move(t)); }; k1(lx + 5, 0xE738, [this] { lupeAn(B / 2, H / 2, lupeZ_ / 1.5f); }); text(z((int)std::lround(lupeZ_ * 100)) + L" %", { lx + 40, ly, lw - 80, 40 }, 14, 0xFFFFFF, M_); k1(lx + lw - 39, 0xE710, [this] { lupeAn(B / 2, H / 2, lupeZ_ * 1.5f); });
+        const R4 zu1{ B - 56, 16, 40, 40 }; rund(zu1, 20, 0x2C2C2E, .92f); if (drauf(zu1)) rund(zu1, 20, 0xFFFFFF, .14f); symbol(0xE711, zu1, 14, 0xFFFFFF); knopf(zu1, [this] { lupe_ = 0; });
+    }
+
+    // ---- Vor und nach einem Update ----
+    void vergleichSeite(const R4& a) {
+        chancenKopf(a, 3); const float x = a.x + randS, b = std::min(S::inhalt, a.w - 2 * randS); if (alle().leer()) { leer({ x, kopfS, a.w - 2 * randS, H - kopfS - 24 }, 0xE9D2, L"Noch keine Suche im Buch", L"Sobald du etwas durchsucht hast, kannst du hier die Zeit vor und nach einem Update vergleichen."); return; }
+        const int heute = album::tag(Buch::jetzt()); if (!opt.stichtag) opt.stichtag = heute; float y = filterReihe(x, kopfS) + 16, cx = x; auto dreh = [&](const wchar_t* t, int d) { const float w = breite(t, 14, true) + 26; taster({ cx, y, w, 32 }, t, F::hoch, F::text, [this, d, heute] { opt.stichtag = std::min(album::weiter(opt.stichtag, d), heute); merkeOptionen(); }); cx += w + 6; };
+        text(L"Update am", { cx + 2, y, 90, 32 }, 14, F::matt); cx += 84; dreh(L"Woche zurück", -7); dreh(L"Tag zurück", -1); wchar_t d1[20]; swprintf_s(d1, L"%02d.%02d.%04d", opt.stichtag % 100, opt.stichtag / 100 % 100, opt.stichtag / 10000); text(d1, { cx, y, 104, 32 }, 14, F::text, M_, true); cx += 110; if (opt.stichtag < heute) { dreh(L"Tag vor", 1); dreh(L"Woche vor", 7); } y += 50;
+        const auto v = album::vergleiche(alle(), opt.stichtag, filter, filterZone, waffenAlle()); const int nv = v[0].nv, nn = v[0].nn; const R4 t{ x, y, b, H - y - 24 }; tafel(t); const float sn = std::max(150.f, b * .24f), su = 150, gx = x + 20 + sn, gb = b - 40 - sn - su - 56; y += 12;
+        voll({ gx, y + 11, 12, 10 }, F::muell); text(L"Vorher, " + z(nv) + (nv == 1 ? L" Suche" : L" Suchen"), { gx + 20, y, 170, 32 }, 12, F::matt); voll({ gx + 196, y + 11, 12, 10 }, F::gelb); text(L"Nachher, " + z(nn) + (nn == 1 ? L" Suche" : L" Suchen"), { gx + 216, y, 170, 32 }, 12, F::matt); y += 40;
+        if (!nv || !nn) { leer({ t.x, y, t.w, t.y + t.h - y - 10 }, 0xE787, nv ? L"Nachher fehlt noch" : L"Vorher fehlt", nv ? L"Nach diesem Tag hast du noch nichts durchsucht. Stell den Tag ein, an dem das Update kam, und spiel weiter." : L"Vor diesem Tag steht keine Suche im Buch. Stell einen späteren Tag ein."); return; }
+        const std::wstring fu = nv < 50 || nn < 50 ? L"„Kann Zufall sein“ heißt: Der Unterschied ist zu klein für die wenigen Suchen. Ab etwa 50 auf beiden Seiten wird es brauchbar." : L"„Kann Zufall sein“ heißt: Der Unterschied ist zu klein für so viele Suchen."; const float fh = hoehe(fu, 12, b - 40), unten = t.y + t.h - fh - 24; umbruch(fu, x + 20, unten + 10, b - 40, 12, F::matt);
+        double hoch = .02; for (auto& q : v) hoch = max3(hoch, (double)q.kv / nv, (double)q.kn / nn); const R4 si{ x + 8, y, b - 9, unten - y }; auto ro = rollAuf(si, rollItems); float iy = y - rollItems; for (auto& q : v) {
+            const float zh = 48, y0 = iy; iy += zh; if (iy < si.y || y0 > si.y + si.h) continue; text(q.name, { x + 20, y0, sn - 12, zh }, 14, F::text); const double pv = (double)q.kv / nv, pn = (double)q.kn / nn; const float wv = std::max(2.f, float(pv / hoch) * gb), wn = std::max(2.f, float(pn / hoch) * gb); rund({ gx, y0 + 9, wv, 12 }, std::min(3.f, wv / 2), F::muell); rund({ gx, y0 + 26, wn, 12 }, std::min(3.f, wn / 2), F::gelb); text(prozent(pv), { gx + wv + 8, y0 + 6, 60, 18 }, 12, F::matt); text(prozent(pn), { gx + wn + 8, y0 + 23, 60, 18 }, 12, F::text, L_, true);
+            const int u = q.urteil(); text(u > 0 ? L"Sicher häufiger" : u < 0 ? L"Sicher seltener" : L"Kann Zufall sein", { x + b - 20 - su, y0, su - 6, zh }, 14, u ? F::text : F::matt, R_, u != 0); } rollZu(ro, iy);
+    }

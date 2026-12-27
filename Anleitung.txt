@@ -1,0 +1,157 @@
+﻿SCP-RP-TOOL
+===========
+
+Zählt mit, was du beim Durchsuchen findest.
+Zeigt dir deine Chancen, eine Karte und den Weg.
+
+Für Garry's Mod, SCP-RP. Windows 10 oder 11.
+
+
+START
+-----
+1. Ordner auf deinen PC legen. ZIP vorher entpacken.
+2. SCP-RP-Tool.exe öffnen.
+3. Beim Spielen offen lassen.
+
+Windows warnt beim ersten Mal?
+Das Programm ist nicht signiert.
+Nur öffnen, wenn du dem Absender vertraust:
+"Weitere Informationen" > "Trotzdem ausführen".
+
+
+EINMAL EINRICHTEN
+-----------------
+- Einmal auf dem Server gewesen sein.
+  Dann ist die Karte auf deinem PC.
+- Tool öffnen, danach GMod neu starten.
+  Dann kennt das Tool deine Position.
+- GMod im Fenster oder randlos spielen.
+  Sonst siehst du die Felder über dem Spiel nicht.
+
+
+SO GEHT'S
+---------
+Durchsuchen   Balken voll laufen lassen.
+              Item kurz anschauen. Fertig.
+Item fehlt?   Links auf "Verlauf". Anklicken, was es war.
+Falsche Zone? Auf der Karte oben links ändern.
+
+
+MENÜ
+----
+Karte         Wo du bist. Wo du gesucht hast.
+Navi          Orte merken. Weg zeigen lassen.
+Chancen       Was du wie oft findest.
+Verlauf       Alle Suchen.
+Waffen        Beste Aufsätze.
+Spickzettel   SCPs, Ränge, Tryouts, Krankheiten.
+Timer         Suchen, NLR, Breach, andere SCPs.
+FPS und Ping  Eigene Anzeige über dem Spiel.
+Wege          Deinen Weg aufzeichnen.
+Mitlesen      Was das Tool mitliest.
+Teilen        Funde mit Freunden zusammenlegen.
+Einstellungen Aussehen, Fenster, Speicher.
+
+
+MENÜ IM SPIEL
+-------------
+Beim ersten Start fragt das Tool, ob du es willst
+und mit welcher Taste. Vorgegeben ist Bild hoch.
+Taste drücken: Menü und Maus sind da.
+Nochmal drücken oder Esc: weiterspielen.
+GMod muss randlos oder im Fenster laufen.
+Andere Taste: Einstellungen > Menü im Spiel.
+Fenster kannst du verschieben.
+Menü soll stehen bleiben, während du spielst?
+Im Menü: Optionen > "Offen lassen beim Spielen".
+Die Taste wechselt dann, Esc schließt.
+
+
+ORT MERKEN
+----------
+Im Spiel hinstellen. Strg + Alt + O drücken.
+Namen später unter "Navi" eintragen.
+
+ITEMS VON SELBST ERKENNEN
+-------------------------
+Einstellungen > Items erkennen > "Laden".
+Eine kostenlose KI, die auf deinem PC läuft.
+Einmal 1,6 GB. Danach ohne Internet.
+Ohne starke Grafikkarte dauert ein Fund länger.
+
+
+DISCORD
+-------
+Einstellungen > Discord > "Link einfügen".
+Den Link macht Discord: Channel bearbeiten,
+Integrationen, Webhooks, neuer Webhook, Link kopieren.
+Jede Meldung hat einen eigenen Schalter.
+Nimm einen privaten Channel. Wer live mitliest,
+weiß im Spiel sonst Dinge, die er nicht wissen darf.
+
+
+UPDATES
+-------
+Kommen von selbst beim Öffnen.
+An oder aus: Einstellungen > Updates.
+Deine Funde bleiben.
+Version: links oben.
+
+
+NEU IN 1.5
+----------
++ Wegpunkte neu geprüft. Bei SCP-173 geht der Weg
+  zum Eingang der Vorzelle.
++ Navi geht nicht mehr durch Glas und dünne Wände.
++ Wunsch-Item: führt dich dorthin,
+  wo du es am ehesten findest.
++ Bald wieder frei: Liste mit Restzeit.
++ Suche im Verlauf und bei den Orten.
++ Menü-Taste einfach drücken statt aussuchen.
++ Die lokale KI kennt alle Items.
+  Lag sie richtig, bekommt sie eine Karotte.
++ Tägliche Kopie sichert auch Orte und Waffen.
++ Der Quellcode steht jetzt auf GitHub.
+- Alte geratene Wegpunkte.
+
+
+NEU IN 1.4
+----------
++ Nur noch eine Datei zum Laden.
++ Erster Start: Menü im Spiel ja oder nein,
+  und mit welcher Taste.
+- "Weiße Flecken" ist weg. Die 3D-Karte ist
+  überall gleich hell.
+
+
+NEU IN 1.3
+----------
++ Zwei Designs. Beim ersten Start suchst du dir eins aus.
++ Deutsch oder Englisch.
++ Navi kennt Treppen und Höhen. Fertige Eingänge.
++ Spickzettel: alle Ränge, auch CI und SH.
+  Dazu Krankheiten, D-Klasse und SCP-Steckbriefe.
++ Menü im Spiel: Seite "Befehle".
++ Lernt aus Items, die du selbst einträgst.
++ Autokorrektur mit "Rückgängig".
++ Dunkle Stellen heller machen.
++ Braucht viel weniger Leistung.
+- Album und die 5 alten Layouts sind weg.
+
+
+GUT ZU WISSEN
+-------------
+- Liest nur den Bildschirm und Dateien auf deinem PC.
+- Kein Zugriff auf den Spielspeicher. Keine Tasten im Spiel.
+- Ins Internet geht es nur dafür:
+  Updates (GitHub), Map und Ping (Spielserver),
+  KI laden (Hugging Face, GitHub) und Discord,
+  wenn du es einrichtest.
+- Vom Server getrennt? Dann gehen die Felder aus.
+- Neue Map? Die Karte wechselt von selbst.
+- Schreibt cl_showpos 1 in die autoexec.cfg von GMod.
+  Ausschalten: Mitlesen > Position immer an.
+- Deine Funde liegen im Ordner "Daten".
+  Kopie: Dokumente > SCP-RP-Tool-Kopien.
+- Tool weitergeben? Ohne den Ordner "Daten".
+- Erlaubt dein Server das? Frag einen Admin.

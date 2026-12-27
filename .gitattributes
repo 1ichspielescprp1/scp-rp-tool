@@ -1,0 +1,3 @@
+*.bat text eol=crlf
+Anleitung.txt -text
+Lizenzen.txt -text
