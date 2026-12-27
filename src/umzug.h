@@ -18,7 +18,7 @@ inline bool gleich(const fs::path& a, const fs::path& b) {
 // Nur was dem SCP-RP-Tool gehoert. Fremde Dateien im Ordner bleiben, wo sie sind.
 inline std::vector<fs::path> eigene(const fs::path& o) {
     std::vector<fs::path> v; std::error_code e;
-    for (auto n : { L"funde.csv", L"einstellungen.txt", L"schraenke.csv", L"nlr.txt", L"breach.txt", L"andere_scps.txt", L"codes.csv", L"codes_laufend.txt", L"breach_zeiten.csv", L"sperren.csv", L"orte.csv", L"waffen.txt", L"gelernt.txt", L"karotten.txt", L"wunsch.txt", L"funde_kaputt.csv", L"eingaenge.txt", L"map.txt", L"menue.ini", L"ki_alt.txt", L"absturz.txt", L"helligkeit.bin" }) if (fs::is_regular_file(o / n, e)) v.push_back(n);
+    for (auto n : { L"funde.csv", L"einstellungen.txt", L"schraenke.csv", L"nlr.txt", L"breach.txt", L"andere_scps.txt", L"codes.csv", L"codes_laufend.txt", L"breach_zeiten.csv", L"sperren.csv", L"orte.csv", L"waffen.txt", L"gelernt.txt", L"karotten.txt", L"geld.txt", L"wunsch.txt", L"funde_kaputt.csv", L"eingaenge.txt", L"map.txt", L"menue.ini", L"ki_alt.txt", L"absturz.txt", L"helligkeit.bin" }) if (fs::is_regular_file(o / n, e)) v.push_back(n);
     auto nimm = [&](const wchar_t* d, const wchar_t* endung) { std::error_code f; for (fs::directory_iterator i(o / d, f), z; !f && i != z; i.increment(f)) { std::error_code g; if (i->is_regular_file(g) && i->path().extension() == endung) v.push_back(fs::path(d) / i->path().filename()); } };
     nimm(L"bilder", L".jpg"); nimm(L"clips", L".clip"); nimm(L"behaelter", L".jpg"); nimm(L"Modelle", L".modell"); nimm(L"wege", L".csv"); nimm(L"geteilt", L".json"); nimm(L"gesehen", L".csv"); return v;
 }

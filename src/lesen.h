@@ -51,7 +51,7 @@ inline bool schwarz(const Bild& b) { size_t n = 0, d = 0; for (size_t i = 0; i +
 inline RECT bereichMeldung(int w, int h) { return { w - std::min(w / 2, 720), h * 48 / 100, w, h * 84 / 100 }; }
 
 // Sollen andere die Felder beim Bildschirm-Teilen sehen, nimmt auch das Mitlesen sie auf. Dann werden sie im gelesenen Bild geschwaerzt, sonst liest das SCP-RP-Tool sich selbst.
-inline std::atomic<bool> streamen{ false }; inline std::atomic<HWND> eigeneFenster[8]{}, menueFenster{ nullptr }; // [7] = das Menue im Spiel, so gross wie der Bildschirm. Darum zaehlen dort nur die Kaesten darin:
+inline std::atomic<bool> streamen{ false }; inline std::atomic<HWND> eigeneFenster[9]{}, menueFenster{ nullptr }; // [7] = das Menue im Spiel, so gross wie der Bildschirm. Darum zaehlen dort nur die Kaesten darin:
 inline std::mutex menueKastenM; inline std::vector<RECT> menueKasten;
 inline DWORD schutz() { return streamen ? 0 : 0x11; } // 0x11 = fehlt in Aufnahmen
 inline void schwaerze(Bild& b, const RECT& r, const RECT& f) {

@@ -55,11 +55,7 @@
     }
     float spielT(float x, float y, float b) {
         y = auf(603, x, y, b, L"Anzeigen über GMod"); y = schalterZ(x, y, b, L"Anzeigen nur auf dem Server", L"Verlässt du den Server, gehen alle Anzeigen über GMod aus. Beim Verbinden kommen sie wieder.", opt.nurserver, stellt(opt.nurserver)); y = schalterZ(x, y, b, L"In Discord und Aufnahmen zeigen", opt.stream ? L"Andere sehen die Felder über GMod, wenn du den ganzen Bildschirm teilst. Leg sie so, dass sie keine Meldung vom Spiel verdecken." : L"Die Felder über GMod siehst nur du, in Aufnahmen fehlen sie.", opt.stream, stellt(opt.stream)); y = zu(603, y);
-        y = auf(616, x, y, b, L"Mitlesen"); y = schalterZ(x, y, b, L"Mitlesen", leser.pause ? L"Pause, es wird nichts gelesen." : L"", !leser.pause, [this](bool w) { leser.pause = !w; }); y = zu(616, y); return hellerT(x, y, b);
-    }
-    float hellerT(float x, float y, float b) {
-        y = auf(623, x, y, b, L"Dunkle Stellen"); y = schalterZ(x, y, b, L"Dunkles heller machen", !heller.geht ? L"Dein Bildschirm lässt das nicht zu. Vielleicht ist HDR an." : L"Dreht deinen Bildschirm heller, solange GMod vorne ist. Das Spiel selbst wird nicht verändert.", opt.heller, [this](bool w) { opt.heller = w; heller.geht = true; merkeOptionen(); });
-        if (opt.heller) y = schieberZ(x, y, b, 40, L"Wie viel heller", z(opt.hellwie) + L" %", (opt.hellwie - 10) / 90.f, [this](float w) { opt.hellwie = 10 + (int)std::lround(w * 90); }); return zu(623, y);
+        y = auf(616, x, y, b, L"Mitlesen"); y = schalterZ(x, y, b, L"Mitlesen", leser.pause ? L"Pause, es wird nichts gelesen." : L"", !leser.pause, [this](bool w) { leser.pause = !w; }); return zu(616, y);
     }
     float menueT(float x, float y, float b) {
         y = auf(620, x, y, b, L"Menü im Spiel");

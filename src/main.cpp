@@ -5,7 +5,6 @@
 #include "navi.h"
 #include "wunsch.h"
 #include "eingang.h"
-#include "heller.h"
 #include "fotohell.h"
 #include "orte.h"
 #include "korrektur.h"
@@ -26,6 +25,8 @@
 #include "teilen.h"
 #include "gesehen.h"
 #include "waffen.h"
+#include "drucker.h"
+#include "geld.h"
 #include <appmodel.h>
 #include <csignal>
 #include <shobjidl.h>
@@ -69,7 +70,6 @@ struct Optionen {
     int leist = 1, lwas = 3, lfolge = 12345, lart = 0, lname = 0, lgroesse = 100, lluft = 18, lschrift = 0, ldick = 1, lfarbe = 0, lfton = 145, lnfarbe = 0, lnton = 200, lgrund = 70, lecken = 12, lrahmen = 0, lkurve = 0, lnur = 1, lx = 12, ly = 12; // FPS und Ping
     int stream = 0; // Felder ueber GMod auch beim Bildschirm-Teilen zeigen
     int updates = 1; // Auto-Update, nur in der Fassung zum Weitergeben
-    int heller = 0, hellwie = 50; // Bildschirm heller, solange GMod vorne ist
     int im = 1, imfest = 0, imtaste = VK_PRIOR, imfrage = 1, imschrift = 100, imkarte = 1, imtimer = 1, imweg = 1, imspind = 1, immuell = 1; // Menue im Spiel
     int korrektur = 1; // Autokorrektur beim Tippen
     int nurserver = 1, mapan = 1; // Anzeigen nur, solange man verbunden ist; den Server nach der Map fragen
@@ -77,13 +77,13 @@ struct Optionen {
     int livepos = 1; // Position, Wege und Bereiche live zeigen
     int beruf = 1; // nur als D-Klasse mitzaehlen
     int cuhr = 1, cgroesse = 100, cx = 500, cy = 860, dcwann = 0, album = 1, stichtag = 0, layout = L_D1, design = 0, sprache = 0; // Code-Uhr ueber GMod. Discord: 0 sofort, 1 nur der Bericht nach der Runde, 2 beides
-    int vip = 0, vipspiel = 0, wziel = 0; // Aufsatz-Rechner: VIP, im Spiel abgelesen, wonach gesucht wird
+    int vip = 0, vipspiel = 0, wziel = 0, wdruck = 0, dlv = 1, dexp = 0, dpass = 1, dleer = 1, ddauer = 1, dziel = 0, geldan = 1, ggroesse = 100, gx = 12, gy = 420, gspieler = 60, gsteht = 1, gdruck = 1; // Aufsatz-Rechner: VIP, im Spiel abgelesen, wonach gesucht wird
     int nlr = 1, nlrmin = 10, nlrton = 0, nlrover = 0, position = 1, linie = 1, tmit = 1;                                               // cl_showpos beim GMod-Start, Weg auf der Karte
     template <class G> void jede(G g) {
         g(L"sprache", sprache, 0, 2); g(L"timer", timer, 0, 1); g(L"tart", tart, 0, 1); g(L"tziel", tziel, 0, 60); g(L"tton", tton, 0, 1); g(L"tname", tname, 0, 1); g(L"tliste", tliste, 0, 5); g(L"tstelle", tstelle, 0, 1); g(L"theute", theute, 0, 1); g(L"tuhr", tuhr, 0, 1); g(L"tgroesse", tgroesse, 60, 250); g(L"tgrund", tgrund, 0, 100); g(L"tfarbe", tfarbe, 0, 2); g(L"tfton", tfton, 0, 359); g(L"tx", tx, 0, 1000); g(L"ty", ty, 0, 1000); g(L"tnur", tnur, 0, 1);
         g(L"leist", leist, 0, 1); g(L"lwas", lwas, 0, 31); g(L"lfolge", lfolge, 12345, 54321); g(L"lart", lart, 0, 2); g(L"lname", lname, 0, 2); g(L"lgroesse", lgroesse, 50, 300); g(L"lluft", lluft, 0, 40); g(L"lschrift", lschrift, 0, 12); g(L"ldick", ldick, 0, 2); g(L"lfarbe", lfarbe, 0, 3); g(L"lfton", lfton, 0, 359); g(L"lnfarbe", lnfarbe, 0, 2); g(L"lnton", lnton, 0, 359); g(L"lgrund", lgrund, 0, 100); g(L"lecken", lecken, 0, 30); g(L"lrahmen", lrahmen, 0, 1); g(L"lkurve", lkurve, 0, 1); g(L"lnur", lnur, 0, 1); g(L"lx", lx, 0, 1000); g(L"ly", ly, 0, 1000);
-        g(L"vip", vip, 0, 1); g(L"vipspiel", vipspiel, 0, 1); g(L"wziel", wziel, 0, 4); g(L"tmit", tmit, 0, 1); g(L"korrektur", korrektur, 0, 1); g(L"nurserver", nurserver, 0, 1); g(L"mapan", mapan, 0, 1); g(L"lokal", lokal, 0, 1); g(L"dc", dc, 0, (1 << discord::Arten) - 1); g(L"stream", stream, 0, 1); g(L"livepos", livepos, 0, 1); g(L"breach", breach, 0, 1); g(L"bart", bart, 0, 1); g(L"bab", bmin, 1, 120); g(L"andere", andere, 0, 1); g(L"agroesse", agroesse, 60, 250); g(L"ax", ax, 0, 1000); g(L"ay", ay, 0, 1000); g(L"wegweiser", wegweiser, 0, 1); g(L"wtimer", wtimer, 0, 1); g(L"codeab", codeab, 0, 1); g(L"wfaden", wfaden, 0, 2); g(L"wfeigen", wfeigen, 0, 1); g(L"wfton", wfton, 0, 359); g(L"wfgroesse", wfgroesse, 60, 200); g(L"wfx", wfx, 0, 1000); g(L"wfy", wfy, 0, 1000); g(L"wmgroesse", wmgroesse, 60, 200); g(L"wmx", wmx, 0, 1000); g(L"wmy", wmy, 0, 1000); g(L"bton", bton, 0, 1); g(L"bgroesse", bgroesse, 60, 250); g(L"bx", bx, 0, 1000); g(L"by", by, 0, 1000); g(L"nlr", nlr, 0, 1); g(L"nlrmin", nlrmin, 1, 60); g(L"nlrton", nlrton, 0, 1); g(L"nlrover", nlrover, 0, 1); g(L"position", position, 0, 1); g(L"linie", linie, 0, 1);
-        g(L"updates", updates, 0, 1); g(L"heller", heller, 0, 1); g(L"hellwie", hellwie, 10, 100); g(L"im", im, 0, 1); g(L"imfest", imfest, 0, 1); g(L"imtaste", imtaste, VK_PRIOR, VK_F12); g(L"imfrage", imfrage, 0, 1); g(L"imschrift", imschrift, 70, 200); g(L"imkarte", imkarte, 0, 1); g(L"imtimer", imtimer, 0, 1); g(L"imweg", imweg, 0, 1); g(L"imspind", imspind, 0, 1); g(L"immuell", immuell, 0, 1);
+        g(L"vip", vip, 0, 1); g(L"vipspiel", vipspiel, 0, 1); g(L"wziel", wziel, 0, 4); g(L"wdruck", wdruck, 0, 1); g(L"dlv", dlv, 1, 6); g(L"dexp", dexp, 0, 95); g(L"dpass", dpass, 0, 1); g(L"dleer", dleer, 0, 3); g(L"ddauer", ddauer, 0, 2); g(L"dziel", dziel, 0, 1); g(L"geldan", geldan, 0, 1); g(L"ggroesse", ggroesse, 60, 250); g(L"gx", gx, 0, 1000); g(L"gy", gy, 0, 1000); g(L"gspieler", gspieler, 10, 120); g(L"gsteht", gsteht, 0, 2); g(L"gdruck", gdruck, 0, 1); g(L"tmit", tmit, 0, 1); g(L"korrektur", korrektur, 0, 1); g(L"nurserver", nurserver, 0, 1); g(L"mapan", mapan, 0, 1); g(L"lokal", lokal, 0, 1); g(L"dc", dc, 0, (1 << discord::Arten) - 1); g(L"stream", stream, 0, 1); g(L"livepos", livepos, 0, 1); g(L"breach", breach, 0, 1); g(L"bart", bart, 0, 1); g(L"bab", bmin, 1, 120); g(L"andere", andere, 0, 1); g(L"agroesse", agroesse, 60, 250); g(L"ax", ax, 0, 1000); g(L"ay", ay, 0, 1000); g(L"wegweiser", wegweiser, 0, 1); g(L"wtimer", wtimer, 0, 1); g(L"codeab", codeab, 0, 1); g(L"wfaden", wfaden, 0, 2); g(L"wfeigen", wfeigen, 0, 1); g(L"wfton", wfton, 0, 359); g(L"wfgroesse", wfgroesse, 60, 200); g(L"wfx", wfx, 0, 1000); g(L"wfy", wfy, 0, 1000); g(L"wmgroesse", wmgroesse, 60, 200); g(L"wmx", wmx, 0, 1000); g(L"wmy", wmy, 0, 1000); g(L"bton", bton, 0, 1); g(L"bgroesse", bgroesse, 60, 250); g(L"bx", bx, 0, 1000); g(L"by", by, 0, 1000); g(L"nlr", nlr, 0, 1); g(L"nlrmin", nlrmin, 1, 60); g(L"nlrton", nlrton, 0, 1); g(L"nlrover", nlrover, 0, 1); g(L"position", position, 0, 1); g(L"linie", linie, 0, 1);
+        g(L"updates", updates, 0, 1); g(L"im", im, 0, 1); g(L"imfest", imfest, 0, 1); g(L"imtaste", imtaste, VK_PRIOR, VK_F12); g(L"imfrage", imfrage, 0, 1); g(L"imschrift", imschrift, 70, 200); g(L"imkarte", imkarte, 0, 1); g(L"imtimer", imtimer, 0, 1); g(L"imweg", imweg, 0, 1); g(L"imspind", imspind, 0, 1); g(L"immuell", immuell, 0, 1);
         g(L"cuhr", cuhr, 0, 1); g(L"cgroesse", cgroesse, 60, 250); g(L"cx", cx, 0, 1000); g(L"cy", cy, 0, 1000); g(L"dcwann", dcwann, 0, 2); g(L"album", album, 0, 1); g(L"layout", layout, 0, Layouts - 1); g(L"design", design, 0, 1); g(L"stichtag", stichtag, 0, 99999999);
         g(L"look", look, 0, (int)std::size(akzente) - 1); g(L"hell", hell, 0, 2); g(L"ruhe", ruhe, 0, 1); g(L"stil", stil, 0, 9); g(L"beruf", beruf, 0, 1); g(L"ton", ton, -1, 359); g(L"groesse", groesse, 80, 120); g(L"deck", deck, 40, 100); g(L"schrift", schrift, 0, 2);
         g(L"drei", drei, 0, 1); g(L"punkt", punkt, 50, 175); g(L"muell", muell, 0, 1); g(L"folgt", folgen, 0, 1); g(L"zonen", zonen, 0, 1); g(L"tueren", tueren, 0, 1); g(L"wand", wand, 60, 400); g(L"schilder", schilder, 0, 1);
@@ -95,7 +95,7 @@ struct Optionen {
 };
 static std::wstring tastenName(int t) { return t >= VK_F1 && t <= VK_F12 ? L"F" + std::to_wstring(t - VK_F1 + 1) : std::wstring(1, (wchar_t)t); }
 enum Aus { L_, M_, R_ };
-enum class Ansicht { Items, Zonen, Karte, Werkzeug, Teilen, Suchen, Einst, Navi, Waffen, Spick, Vergleich };
+enum class Ansicht { Items, Zonen, Karte, Werkzeug, Teilen, Suchen, Einst, Navi, Waffen, Spick, Vergleich, Geld };
 static std::wstring dauer(long long s) { s = std::max(0LL, s); wchar_t b[40]; if (s < 3600) swprintf_s(b, L"%lld:%02lld", s / 60, s % 60); else swprintf_s(b, L"%lld:%02lld:%02lld", s / 3600, s / 60 % 60, s % 60); return b; }
 // Flaechen auf der Karte: gedaempft, damit Gelb weiter nur fuer Funde steht. Jede Zone ist zusaetzlich beschriftet.
 static UINT zonenFarbe(const std::wstring& z) {
@@ -264,7 +264,7 @@ public:
     void zieheUm(const std::filesystem::path& ziel) { // vom Fenster aus, ohne Sperre
         std::lock_guard l(sperre); ortFehler.clear(); if (modellStand >= 0) { ortFehler = L"Das 3D-Modell wird gerade gebaut. Warte kurz und versuch es noch einmal."; return; }
         sichern(); if (ungespeichert) { ortFehler = L"Deine Funde lassen sich gerade nicht speichern. Schließ Excel und versuch es noch einmal."; return; }
-        SetCursor(LoadCursor(nullptr, IDC_WAIT)); ortFehler = umzug::ziehe(buch.ordner, ziel, standard, zeiger); teilen.ordner = buch.ordner; gelernt.lade(buch.ordner / L"gelernt.txt"); karotten.lade(buch.ordner / L"karotten.txt"); namenN_ = (size_t)-1; fotoId_ = 0; foto_.Reset(); fotoZahl = -1; heller.merk = buch.ordner / L"helligkeit.bin";
+        SetCursor(LoadCursor(nullptr, IDC_WAIT)); ortFehler = umzug::ziehe(buch.ordner, ziel, standard, zeiger); teilen.ordner = buch.ordner; gelernt.lade(buch.ordner / L"gelernt.txt"); karotten.lade(buch.ordner / L"karotten.txt"); namenN_ = (size_t)-1; fotoId_ = 0; foto_.Reset(); fotoZahl = -1;
     }
     // Schieberegler: beim Ziehen sofort anwenden, erst beim Loslassen speichern.
     bool reglerStart(float x, float y) { std::lock_guard l(sperre); for (auto& g : regler_) if (g.r.in(x, y)) { reglerNr_ = g.nr; reglerAn(x, y); return true; } return false; }
@@ -338,6 +338,7 @@ public:
 #include "ui_live.inc"
 #include "ui_navi.inc"
 #include "ui_wunsch.inc"
+#include "ui_drucker.inc"
 #include "ui_waffen.inc"
     // ---- Beruf: nur als D-Klasse wird mitgezaehlt. Leer = noch nicht gelesen, dann laeuft alles. ----
     std::wstring beruf; bool aufnahmeSpaeter = false; bool ruht() const { return leser.ruht; }
@@ -487,7 +488,6 @@ public:
         if (fremd || weitWeg() || karten.server().empty()) return; const Karte* k = nullptr; for (auto& q : karten.karten) if (q.name == karten.server()) k = &q; if (!k || (k->marken.empty() && k->scpSchilder.empty()) || !festeOrte(k->name).empty() || einDa_->count(k->name)) return;
         einKarte_ = k->name; einSuche_ = std::async(std::launch::async, [k = *k] { SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_LOWEST); Gesehen g; g.baue(k); Navi n; n.baue(k, g); n.treppen(k, g, treppenVon(k)); return eingang::suche(k, g, n); });
     }
-    Heller heller;
     void ueberspringe() { if (!ziel1) return; nichtHin[ziel1->ziel.id] = Buch::jetzt() + 10 * 60000; ziel1.reset(); ziel1T = 0; rechneWeg(); }
     FadenBoden naheBoden; Ort3 naheVon{}; std::wstring naheKarte;
     FadenDaten fadenDaten() { // braucht die Sperre. Leer = nichts ueber GMod zeigen.
@@ -910,6 +910,7 @@ private:
     #include "ui_einst.inc"
     #include "ui_spick.inc"
     #include "ui_album.inc"
+    #include "ui_geld.inc"
     #include "ui_imgui.inc"
 };
 
@@ -947,16 +948,16 @@ static std::filesystem::path waehleOrdner(HWND h) {
 }
 // Der Such-Timer ueber GMod: ein eigenes Fenster ohne Rahmen. Klicks gehen hindurch, es nimmt nie den Fokus, und beim Mitlesen laesst Windows es weg.
 struct TimerFenster {
-    int br = 0; /* 1 = Breach-Timer, 2 = andere SCPs, 3 = FPS und Ping, 4 = Code-Uhr */ int platz() const { return br == 4 ? 6 : br == 3 ? 5 : 1 + br; } HWND h = nullptr; DWORD schutz1 = 1; App::TimerInhalt alt; std::wstring altStil; ComPtr<ID2D1DCRenderTarget> rt; bool da = false;
+    int br = 0; /* 1 = Breach-Timer, 2 = andere SCPs, 3 = FPS und Ping, 4 = Code-Uhr */ int platz() const { return br == 5 ? 8 : br == 4 ? 6 : br == 3 ? 5 : 1 + br; } HWND h = nullptr; DWORD schutz1 = 1; App::TimerInhalt alt; std::wstring altStil; ComPtr<ID2D1DCRenderTarget> rt; bool da = false;
     void weg() { if (h && da) ShowWindow(h, SW_HIDE); da = false; }
     void ende() { rt.Reset(); eigeneFenster[platz()] = nullptr; if (h) DestroyWindow(h); h = nullptr; da = false; }
     void zeige(HMONITOR mo) { // braucht die Sperre
         if (!h) {
             WNDCLASSW wc{}; wc.lpfnWndProc = DefWindowProcW; wc.hInstance = GetModuleHandleW(nullptr); wc.lpszClassName = L"FundbuchTimer"; RegisterClassW(&wc);
-            h = CreateWindowExW(WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW, wc.lpszClassName, br == 4 ? L"Code-Uhr" : br == 3 ? L"FPS und Ping" : br == 2 ? L"Andere SCPs" : br ? L"Breach-Timer" : L"Such-Timer", WS_POPUP, 0, 0, 10, 10, nullptr, nullptr, wc.hInstance, nullptr); if (!h) return; schutz1 = 1; eigeneFenster[platz()] = h;
+            h = CreateWindowExW(WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW, wc.lpszClassName, br == 5 ? L"Geld" : br == 4 ? L"Code-Uhr" : br == 3 ? L"FPS und Ping" : br == 2 ? L"Andere SCPs" : br ? L"Breach-Timer" : L"Such-Timer", WS_POPUP, 0, 0, 10, 10, nullptr, nullptr, wc.hInstance, nullptr); if (!h) return; schutz1 = 1; eigeneFenster[platz()] = h;
         }
         if (const DWORD s1 = App::stumm && GetEnvironmentVariableW(L"FUNDBUCH_SICHTBAR", nullptr, 0) ? 0 : schutz(); s1 != schutz1) { SetWindowDisplayAffinity(h, s1); schutz1 = s1; }
-        auto i = br == 4 ? app.codeInhalt(true) : br == 3 ? App::TimerInhalt{} : br == 2 ? app.andereInhalt(true) : br ? app.breachInhalt(true) : app.timerInhalt(); auto& o = app.opt; const int gr = br == 4 ? o.cgroesse : br == 3 ? o.lgroesse : br == 2 ? o.agroesse : br ? o.bgroesse : o.tgroesse, ox = br == 4 ? o.cx : br == 3 ? o.lx : br == 2 ? o.ax : br ? o.bx : o.tx, oy = br == 4 ? o.cy : br == 3 ? o.ly : br == 2 ? o.ay : br ? o.by : o.ty; MONITORINFO mi{ sizeof mi }; if (!GetMonitorInfoW(mo, &mi)) return; const RECT s = mi.rcMonitor; UINT dx = 96, dy; GetDpiForMonitor(mo, MDT_EFFECTIVE_DPI, &dx, &dy);
+        auto i = br == 5 ? app.geldInhalt(true) : br == 4 ? app.codeInhalt(true) : br == 3 ? App::TimerInhalt{} : br == 2 ? app.andereInhalt(true) : br ? app.breachInhalt(true) : app.timerInhalt(); auto& o = app.opt; const int gr = br == 5 ? o.ggroesse : br == 4 ? o.cgroesse : br == 3 ? o.lgroesse : br == 2 ? o.agroesse : br ? o.bgroesse : o.tgroesse, ox = br == 5 ? o.gx : br == 4 ? o.cx : br == 3 ? o.lx : br == 2 ? o.ax : br ? o.bx : o.tx, oy = br == 5 ? o.gy : br == 4 ? o.cy : br == 3 ? o.ly : br == 2 ? o.ay : br ? o.by : o.ty; MONITORINFO mi{ sizeof mi }; if (!GetMonitorInfoW(mo, &mi)) return; const RECT s = mi.rcMonitor; UINT dx = 96, dy; GetDpiForMonitor(mo, MDT_EFFECTIVE_DPI, &dx, &dy);
         std::wostringstream st; st << gr << ' ' << o.tgrund << ' ' << o.tfarbe << ' ' << o.tfton << ' ' << ox << ' ' << oy << ' ' << o.look << ' ' << o.ton << ' ' << o.schrift << ' ' << s.left << ' ' << s.top << ' ' << s.right << ' ' << s.bottom << ' ' << dx;
         App::LBild lb; if (br == 3) { const auto w = app.leistZeig(app.leistBeispiel); lb = app.leistBild(w); if (lb.z.empty()) { weg(); return; } for (int v : { o.lwas, o.lfolge, o.lart, o.lname, o.lluft, o.lschrift, o.ldick, o.lfarbe, o.lfton, o.lnfarbe, o.lnton, o.lgrund, o.lecken, o.lrahmen, o.lkurve, w.fps, w.ping, w.tief, w.verlust }) st << ' ' << v; if (o.lkurve) for (int v : w.kurve) st << ' ' << v; }
         if (!da || !(i == alt) || st.str() != altStil) {
@@ -973,7 +974,7 @@ struct TimerFenster {
     }
 };
 static FadenFenster fadenFenster;
-static TimerFenster timerFenster, breachFenster{ 1 }, andereFenster{ 2 }, leistFenster{ 3 }, codeFenster{ 4 };
+static TimerFenster timerFenster, breachFenster{ 1 }, andereFenster{ 2 }, leistFenster{ 3 }, codeFenster{ 4 }, geldFenster{ 5 };
 // Die Menuetaste gilt nur, solange GMod oder das Menue vorne ist. Sonst ginge sie in keinem anderen Programm mehr. Haengt GMod, gilt sie immer, damit man auftauen kann.
 static void menueTaste(HWND g) { if (App::stumm) return; static int an = 0; const HWND v = GetForegroundWindow(); const int soll = (app.opt.im || App::nurMenue) && ((g && v == g) || app.menue.vorne() || app.friert()) ? app.opt.imtaste : 0; if (soll == an) return; if (an) UnregisterHotKey(app.hwnd, 5); an = 0; app.imTasteGeht = !soll || RegisterHotKey(app.hwnd, 5, MOD_NOREPEAT, soll) != 0; if (app.imTasteGeht) an = soll; }
 static void menueUm(bool ohneSpiel = false) { // ohne Sperre
@@ -1011,12 +1012,15 @@ static void timerTakt(HWND h) {
     { // Code-Uhr, mit jedem Beruf
         const HMONITOR sm = App::spielSchirm(); const bool stellt = app.ansicht == Ansicht::Werkzeug && app.werkzeug == 13 && g && IsWindowVisible(h) && !IsIconic(h) && GetForegroundWindow() == h && MonitorFromWindow(h, MONITOR_DEFAULTTONEAREST) != sm;
         if (o.cuhr && (stellt || (app.codeDa() && ((App::stumm && !fern) || spielt || (!o.tnur && !fern && g && !IsIconic(g)))))) { codeFenster.zeige(sm); if (spielt && !vorne) SetWindowPos(codeFenster.h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE); } else codeFenster.weg(); }
-    app.eingaengeTakt(); if (!App::stumm) app.heller.takt(o.heller && spielt, o.hellwie, g ? MonitorFromWindow(g, MONITOR_DEFAULTTONEAREST) : nullptr);
+    { // Geld: der naechste Schritt
+        const HMONITOR sm = App::spielSchirm(); const bool stellt = app.ansicht == Ansicht::Geld && !o.wdruck && g && IsWindowVisible(h) && !IsIconic(h) && GetForegroundWindow() == h && MonitorFromWindow(h, MONITOR_DEFAULTTONEAREST) != sm;
+        if (o.geldan && (stellt || (app.geldDa() && ((App::stumm && !fern) || spielt || (!o.tnur && !fern && g && !IsIconic(g)))))) { geldFenster.zeige(sm); if (spielt && !vorne) SetWindowPos(geldFenster.h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE); } else geldFenster.weg(); }
+    app.eingaengeTakt();
     app.rechneWeg(); fadenFenster.setze((App::stumm && !fern) || spielt ? app.fadenDaten() : FadenDaten{}, App::stumm);
     { const Zeit vor = app.nlru.bis; const bool eben = app.nlru.takt(j, (Zeit)GetTickCount64()); if (eben && o.nlr) app.dcMelde(discord::Nlr, L"New Life Rule vorbei", L"", 0x30D158); if (eben && o.nlr && o.nlrton) App::ton(o.laut); if (app.nlru.bis != vor) { app.merkeNlr(); app.neuMalen(); } }
     vorne = spielt;
     if (app.nimmtAuf && !app.demo) { if (g) app.ohneSpiel = 0; else if (!app.ohneSpiel) app.ohneSpiel = j; else if (j - app.ohneSpiel > 60000) app.aufnahme(false); } // GMod ist zu
-    if (j / 1000 != letzte) { letzte = j / 1000; if (app.nimmtAuf || app.nlrLaeuft() || app.ansicht == Ansicht::Werkzeug) app.neuMalen(); }
+    if (j / 1000 != letzte) { letzte = j / 1000; if (app.nimmtAuf || app.nlrLaeuft() || app.ansicht == Ansicht::Werkzeug || app.ansicht == Ansicht::Geld) app.neuMalen(); }
 }
 // Liegt GMod ganz ueber dem Fenster, sieht man davon nichts. Dann reicht ein Bild pro Sekunde. Taucht es wieder auf, kommt sofort ein frisches.
 static ULONGLONG gemalt = 0; static bool warVerdeckt = false;
@@ -1099,8 +1103,8 @@ static LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_HOTKEY: if (w == 5) { menueUm(); return 0; } if (w == 4) app.ortTaste(); else if (w == 2) app.starteTimer(); else if (w == 3) { { std::lock_guard g(app.sperre); app.aufnahme(!app.nimmtAuf); } app.neuMalen(); } else app.naechsteZone(); return 0;
     case WM_TIMER: if (w == 3) { timerTakt(h); if (warVerdeckt && !verdeckt(h)) { warVerdeckt = false; InvalidateRect(h, nullptr, FALSE); } return 0; } if (w == 2) { KillTimer(h, 2); if (!IsIconic(h)) maleBald(h); return 0; } if (app.opt.vorne) app.stelleFenster(); { std::lock_guard g(app.sperre); if (app.ungespeichert) { app.sichern(); app.neuMalen(); } return 0; } // war gesperrt, noch einmal versuchen
     case WM_CHAR: app.taste((wchar_t)w); return 0;
-    case WM_ENDSESSION: if (w) app.heller.aus(); break;
-    case WM_DESTROY: app.heller.aus(); uhrSymbol(h, false); PostQuitMessage(0); return 0;
+
+    case WM_DESTROY: uhrSymbol(h, false); PostQuitMessage(0); return 0;
     }
     return DefWindowProcW(h, m, w, l);
 }
@@ -1291,6 +1295,8 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, PWSTR, int zeigen) {
         for (int i = 7; i < n; i++) {
             auto ist = [&](const wchar_t* w2) { return !wcscmp(a[i], w2); };
             if (ist(L"opt") && i + 3 < n) { app.opt.look = _wtoi(a[i + 1]); app.opt.ton = _wtoi(a[i + 2]); app.opt.schrift = _wtoi(a[i + 3]); app.wende(); }
+            if (ist(L"geld") && i + 4 < n) { app.ansicht = Ansicht::Geld; app.opt.wdruck = 0; app.opt.gsteht = std::clamp(_wtoi(a[i + 1]), 0, 2); app.gSteht = _wtoi(a[i + 2]); app.gGefahr_ = _wtoi(a[i + 3]); app.gCode_ = app.codeJetzt(); app.gLeer = Buch::jetzt() - 100000; if (_wtoi(a[i + 4])) app.gBel = Buch::jetzt() - 2150000; }
+            if (ist(L"drucker") && i + 6 < n) { app.ansicht = Ansicht::Geld; app.opt.wdruck = 1; app.opt.dlv = std::clamp(_wtoi(a[i + 1]), 1, 6); app.opt.dziel = _wtoi(a[i + 2]); app.opt.dleer = _wtoi(a[i + 3]); app.opt.ddauer = _wtoi(a[i + 4]); app.opt.dpass = _wtoi(a[i + 5]); app.opt.vip = _wtoi(a[i + 6]); }
             if (ist(L"waffen") && i + 3 < n) { ladeWaffendaten(nullptr, nullptr); app.ansicht = Ansicht::Waffen; app.waffe = a[i + 1]; app.opt.wziel = _wtoi(a[i + 2]); app.opt.vip = app.opt.vipspiel = _wtoi(a[i + 3]); app.waffenDabei = { L"AR-15", L"FN Five-seveN" }; } if (ist(L"menue") && i + 1 < n) app.oeffneMenue(a[i + 1]); if (ist(L"menuetippe") && i + 2 < n) app.oeffneMenue(a[i + 1], a[i + 2]); if (ist(L"festw") && i + 3 < n) { auto& f = app.waffeFest[a[i + 1]]; f.resize(20); f[_wtoi(a[i + 2])] = utf8(a[i + 3]); }
             if (ist(L"eintrag") && i + 2 < n) { wchar_t w1[MAX_PATH]{}; if (GetEnvironmentVariableW(L"FUNDBUCH_LOKAL", w1, MAX_PATH)) app.lokalKi.start(w1); std::lock_guard l1(app.sperre); app.ansicht = Ansicht::Suchen; const Zeit id1 = _wtoll(a[i + 1]); app.waehle(id1); if (a[i + 2][0] != L'-') app.nochmal_[id1] = { 1, a[i + 2][0] == L'0' ? L"" : a[i + 2] }; }
             if (ist(L"karotte") && i + 2 < n) { app.karotten.v[_wtoll(a[i + 1])] = { a[i + 2], Karotten::Offen }; if (i + 3 < n && !wcscmp(a[i + 3], L"gut")) { app.karotten.v[_wtoll(a[i + 1])].urteil = Karotten::Gut; app.karotten.frisch = _wtoll(a[i + 1]); app.karotten.seit = -9; } }
@@ -1357,8 +1363,8 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, PWSTR, int zeigen) {
         L"SCP-RP-Tool-Kopien"; CoTaskMemFree(d); }
     for (int i = 0; i < 20 && app.buch.gesperrt(); i++) Sleep(100);
     if (app.buch.gesperrt()) { MessageBoxW(nullptr, T(L"Ein anderes Programm sperrt gerade deine Funde (funde.csv). Schließ es und starte das SCP-RP-Tool dann noch einmal.").c_str(), L"SCP-RP-Tool", MB_OK | MB_ICONINFORMATION); return 0; }
-    app.buch.lade(); app.gelernt.lade(app.buch.ordner / L"gelernt.txt"); app.karotten.lade(app.buch.ordner / L"karotten.txt"); app.schraenke.lade(app.buch.ordner / L"schraenke.csv"); app.wege = Weg::alle(app.buch.ordner); app.ladeTeilen(); app.ladeOptionen(); app.ladeNlr(); app.ladeBreach(); app.ladeAndere(); app.ladeWunsch(); app.ladeWaffen(); app.eigeneOrte.lade(app.buch.ordner / L"orte.csv"); app.raeumeOrte(); app.ki.wahl = app.opt.kimodell; if (!app.buch.liste.empty()) { app.sichern(); app.raeumeFotos(); app.raeumeClips(); }
-    app.heller.merk = app.buch.ordner / L"helligkeit.bin"; if (!probe) app.heller.nachAbsturz();
+    app.buch.lade(); app.gelernt.lade(app.buch.ordner / L"gelernt.txt"); app.karotten.lade(app.buch.ordner / L"karotten.txt"); app.ladeGeld(); app.schraenke.lade(app.buch.ordner / L"schraenke.csv"); app.wege = Weg::alle(app.buch.ordner); app.ladeTeilen(); app.ladeOptionen(); app.ladeNlr(); app.ladeBreach(); app.ladeAndere(); app.ladeWunsch(); app.ladeWaffen(); app.eigeneOrte.lade(app.buch.ordner / L"orte.csv"); app.raeumeOrte(); app.ki.wahl = app.opt.kimodell; if (!app.buch.liste.empty()) { app.sichern(); app.raeumeFotos(); app.raeumeClips(); }
+   
     app.wende(); const bool ladebild = !leise && (!probe || GetEnvironmentVariableW(L"FUNDBUCH_LADEBILD", nullptr, 0));
 #ifdef UPDATE_TEST // nur im Test: die Probe sucht auch
     if (probe && (app.opt.updates || suchen) && update::pruefe(selbst, hi, symbolFuer(256), leise, app.opt.ruhe)) { CloseHandle(einmal); return 0; }
@@ -1409,7 +1415,7 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, PWSTR, int zeigen) {
         while (PeekMessageW(&m, nullptr, 0, 0, PM_REMOVE)) { if (m.message == WM_QUIT) { laeuft = false; break; } TranslateMessage(&m); DispatchMessageW(&m); } if (laeuft) app.menue.bild();
     }
     app.menue.ende();
-    { std::lock_guard l(app.sperre); app.aufnahme(false); if (app.breach.an()) app.merkeBreach(); app.merkeAndere(); } timerFenster.ende(); breachFenster.ende(); andereFenster.ende(); leistFenster.ende(); codeFenster.ende(); app.leistung.stopp(); fadenFenster.ende(); ende = true; SetEvent(schlussE); if (nach.joinable()) nach.join(); laden.join(); wlad.join(); app.leser.stopp(); app.lokalKi.stopp(); { std::lock_guard l(app.sperre); app.dcTakt(true); app.rundeAus(Buch::jetzt()); app.dcMelde(discord::Tool, L"SCP-RP-Tool beendet"); } app.bote.stopp(); app.ki.stopp(); app.live.stopp(); app.stoppeAbgleich(); ziel.Reset(); { std::lock_guard l(app.sperre); app.gpu.reset(); app.hwnd = nullptr; }
+    { std::lock_guard l(app.sperre); app.aufnahme(false); if (app.breach.an()) app.merkeBreach(); app.merkeAndere(); } timerFenster.ende(); breachFenster.ende(); andereFenster.ende(); leistFenster.ende(); codeFenster.ende(); geldFenster.ende(); app.leistung.stopp(); fadenFenster.ende(); ende = true; SetEvent(schlussE); if (nach.joinable()) nach.join(); laden.join(); wlad.join(); app.leser.stopp(); app.lokalKi.stopp(); { std::lock_guard l(app.sperre); app.dcTakt(true); app.rundeAus(Buch::jetzt()); app.dcMelde(discord::Tool, L"SCP-RP-Tool beendet"); } app.bote.stopp(); app.ki.stopp(); app.live.stopp(); app.stoppeAbgleich(); ziel.Reset(); { std::lock_guard l(app.sperre); app.gpu.reset(); app.hwnd = nullptr; }
     CloseHandle(einmal);
     return 0;
 }

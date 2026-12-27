@@ -1,8 +1,8 @@
     // Wo Menue, Karte und Seite im Fenster stehen. Wird in die Klasse App eingebunden.
     // Jede Seite malt bei 0, 0 in ihrer eigenen Groesse. inhalt() setzt sie an ihren Platz und rueckt danach alles Anklickbare mit.
     struct Eintrag { Bereich b; UINT sy; const wchar_t *n, *ueber; int gruppe; };
-    static const std::array<Eintrag, 12>& eintraege() {
-        static const std::array<Eintrag, 12> m{ { { B_Karte, 0xE707, L"Karte", nullptr, 0 }, { B_Navi, 0xE8F0, L"Navi", nullptr, 0 }, { B_Chancen, 0xE9D2, L"Chancen", L"Auswertung", 1 }, { B_Verlauf, 0xE81C, L"Verlauf", nullptr, 1 }, { B_Waffen, ZIELSYM, L"Waffen", nullptr, 1 }, { B_Spick, 0xE82D, L"Spickzettel", L"Beim Spielen", 2 }, { B_Timer, 0xE916, L"Timer", nullptr, 2 }, { B_Wege, 0xE805, L"Wege", nullptr, 2 }, { B_Leist, 0xEC4A, L"FPS und Ping", nullptr, 2 }, { B_Mitlesen, 0xE890, L"Mitlesen", nullptr, 2 }, { B_Teilen, 0xE716, L"Teilen", L"", 3 }, { B_Einst, 0xE713, L"Einstellungen", nullptr, 4 } } }; return m;
+    static const std::array<Eintrag, 13>& eintraege() {
+        static const std::array<Eintrag, 13> m{ { { B_Karte, 0xE707, L"Karte", nullptr, 0 }, { B_Navi, 0xE8F0, L"Navi", nullptr, 0 }, { B_Chancen, 0xE9D2, L"Chancen", L"Auswertung", 1 }, { B_Verlauf, 0xE81C, L"Verlauf", nullptr, 1 }, { B_Geld, 0xE8C7, L"Geld", nullptr, 1 }, { B_Waffen, ZIELSYM, L"Waffen", nullptr, 1 }, { B_Spick, 0xE82D, L"Spickzettel", L"Beim Spielen", 2 }, { B_Timer, 0xE916, L"Timer", nullptr, 2 }, { B_Wege, 0xE805, L"Wege", nullptr, 2 }, { B_Leist, 0xEC4A, L"FPS und Ping", nullptr, 2 }, { B_Mitlesen, 0xE890, L"Mitlesen", nullptr, 2 }, { B_Teilen, 0xE716, L"Teilen", L"", 3 }, { B_Einst, 0xE713, L"Einstellungen", nullptr, 4 } } }; return m;
     }
     static constexpr const wchar_t* designN[] = { L"Design 1", L"Design 2" };
     R4 kf_{ 0, 0, 0, 0 }, platz_{ 0, 0, 0, 0 }; // wo Karte und Seite im Fenster liegen
@@ -19,13 +19,13 @@
     }
     void leistenKnopf(const R4& q, std::function<void()> f) { knopf(q, std::move(f)); knopf_.back().leiste = true; }
     void seiteMalen(const R4& a, bool blenden = true) {
-        switch (ansicht) { case Ansicht::Karte: karteSeite(a); break; case Ansicht::Werkzeug: werkzeugSeite(a); break; case Ansicht::Teilen: teilenSeite(a); break; case Ansicht::Suchen: suchenSeite(a); break; case Ansicht::Einst: einstSeite(a); break; case Ansicht::Navi: naviSeite(a); break; case Ansicht::Waffen: waffenSeite(a); break; case Ansicht::Spick: spickSeite(a); break; case Ansicht::Vergleich: vergleichSeite(a); break; default: datenSeite(a); }
+        switch (ansicht) { case Ansicht::Karte: karteSeite(a); break; case Ansicht::Werkzeug: werkzeugSeite(a); break; case Ansicht::Teilen: teilenSeite(a); break; case Ansicht::Suchen: suchenSeite(a); break; case Ansicht::Einst: einstSeite(a); break; case Ansicht::Navi: naviSeite(a); break; case Ansicht::Waffen: waffenSeite(a); break; case Ansicht::Spick: spickSeite(a); break; case Ansicht::Geld: geldSeite(a); break; case Ansicht::Vergleich: vergleichSeite(a); break; default: datenSeite(a); }
         if (imKlein_) return; if (blenden) blende(0, ansicht == Ansicht::Karte ? 0 : (size_t)abschnitt() + 1, a); maleRuf(0); maleKorr();
     }
     void rahmen() { // das ganze Fenster im gewaehlten Design
         if (fragtSprache()) return sprachWahl(); if (fragtDesign()) return designWahl(); if (fragtMenue()) return menueWahl();
         const bool karte = ansicht == Ansicht::Karte; auto mal = [&](const R4& a) { platz_ = a; inhalt(a, true, [&](const R4& q) { seiteMalen(q); }); };
-        const bool mass = abschnitt() == B_Chancen || abschnitt() == B_Waffen || (ansicht == Ansicht::Spick && spTeil_); // Seiten mit Tabellen: im breiten Fenster stehen die Knoepfe oben sonst weit neben der Tafel
+        const bool mass = abschnitt() == B_Chancen || abschnitt() == B_Waffen || abschnitt() == B_Geld || (ansicht == Ansicht::Spick && spTeil_); // Seiten mit Tabellen: im breiten Fenster stehen die Knoepfe oben sonst weit neben der Tafel
         if (opt.layout == L_D2) { mal({ S::leiste, 0, mass ? std::min(B - S::leiste, S::seite) : B - S::leiste, H }); d2Leiste(); return; }
         const float b = karte ? B : std::min(B, S::seite); mal(karte || (ansicht == Ansicht::Spick && !spTeil_) ? R4{ 0, d1H, B, H - d1H } : R4{ std::floor((B - b) / 2), d1H, b, H - d1H }); d1Leiste();
     }

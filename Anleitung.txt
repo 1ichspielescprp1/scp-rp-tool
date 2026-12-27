@@ -43,6 +43,7 @@ Karte         Wo du bist. Wo du gesucht hast.
 Navi          Orte merken. Weg zeigen lassen.
 Chancen       Was du wie oft findest.
 Verlauf       Alle Suchen.
+Geld          Was gerade am meisten bringt.
 Waffen        Beste Aufsätze.
 Spickzettel   SCPs, Ränge, Tryouts, Krankheiten.
 Timer         Suchen, NLR, Breach, andere SCPs.
@@ -96,6 +97,17 @@ Kommen von selbst beim Öffnen.
 An oder aus: Einstellungen > Updates.
 Deine Funde bleiben.
 Version: links oben.
+
+
+NEU IN 1.7
+----------
++ Neue Seite "Geld": Was bringt gerade am meisten?
+  Ausbruch, Drucker oder Müll, mit Uhren dazu.
++ Drucker: Lohnt er sich als D-Klasse oder erst
+  als Zivilist? Welche Module auf welchem Level?
++ Kleine Anzeige über GMod mit dem nächsten Schritt.
+  Belohnung und Hitze vom Drucker sind geschätzt.
+- "Dunkle Stellen heller machen" ist weg.
 
 
 NEU IN 1.6

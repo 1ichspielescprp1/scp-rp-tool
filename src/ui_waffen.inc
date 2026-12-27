@@ -17,7 +17,7 @@
     }
     static std::wstring komma(double v, int st) { wchar_t b[40]; swprintf_s(b, L"%.*f", st, v); for (auto& c : b) if (c == L'.') c = L','; return b; }
     void waffenSeite(const R4& a) {
-        if (!wd_ || wd_->waffen.empty()) { seitenkopf(a, L"Waffen"); const R4 q{ a.x + randS, kopfS, a.w - 2 * randS, a.h - kopfS - 24 }; if (!wGeladen_) leer(q, ZIELSYM, L"Liest die Waffen ein", L"Das dauert nur ein paar Sekunden."); else leer(q, ZIELSYM, L"Noch keine Waffen gefunden", L"Geh einmal auf deinen Server. Dabei lädt GMod die Daten der Waffen auf deinen PC, und das SCP-RP-Tool liest sie von dort."); return; }
+        if (!wd_ || wd_->waffen.empty()) { seitenkopf(a, L"Waffen"); const float ay = kopfS; const R4 q{ a.x + randS, ay, a.w - 2 * randS, a.h - ay - 24 }; if (!wGeladen_) leer(q, ZIELSYM, L"Liest die Waffen ein", L"Das dauert nur ein paar Sekunden."); else leer(q, ZIELSYM, L"Noch keine Waffen gefunden", L"Geh einmal auf deinen Server. Dabei lädt GMod die Daten der Waffen auf deinen PC, und das SCP-RP-Tool liest sie von dort."); return; }
         const auto* w = wd_->suche(waffe); if (!w) { w = wd_->suche(L"AR-15"); if (!w) w = &wd_->waffen.front(); } const auto& e = wRechne(*w); const bool vip = opt.vip == 1; const double rab = wRabatt();
         seitenkopf(a, L"Waffen", L"Welche Aufsätze sich lohnen"); const float x = a.x + randS, W = std::min(S::inhalt, a.w - 2 * randS); const R4 sicht{ a.x, kopfS, a.w, a.h - kopfS }; auto ro = rollAuf(sicht, rollWaffen); float y = kopfS - rollWaffen + 1;
         // Waffe und Ziel

@@ -13,13 +13,13 @@ private:
     // ---- Menue von Design 1: eine Zeile oben
     void d1Leiste() {
         voll({ 0, 0, B, d1H }, F::seite); voll({ 0, d1H - 1, B, 1 }, F::ueber, .10f); zeichen({ 16, 12, 32, 32 }); const Bereich jetzt1 = abschnitt(); const int of = offene(); float sum = 0; for (auto& e : eintraege()) sum += breite(e.n, 14, e.b == jetzt1);
-        const float st1 = breite(standKurz().kurz, 12, true) + 48, platz1 = B - 60 - sum; const bool punkt = platz1 - st1 < 12 * 14; const float l = std::clamp((platz1 - (punkt ? 50 : st1)) / 12, 6.f, 28.f); float x = 60;
+        const float st1 = breite(standKurz().kurz, 12, true) + 48, platz1 = B - 60 - sum; const bool punkt = platz1 - st1 < 13 * 14; const float l = std::clamp((platz1 - (punkt ? 50 : st1)) / 13, 6.f, 28.f); float x = 60;
         for (auto& e : eintraege()) { const bool an = e.b == jetzt1; const float w = breite(e.n, 14, an) + l; const R4 q{ x, 0, w, d1H - 1 }; if (!an && drauf(q)) voll(q, F::ueber, .05f); text(e.n, q, 14, an ? F::text : F::matt, M_, an); if (an) voll({ x + 2, d1H - 3, w - 4, 3 }, F::text); if (e.b == B_Verlauf && of) rt_->FillEllipse({ { x + w - 4, 19 }, 3.5f, 3.5f }, p(F::rot)); leistenKnopf(q, [this, b = e.b] { zuBereich(b); }); x += w; }
         if (punkt) standFeld({ B - 46, 11, 34, 34 }, true, 0); else standRechts(B - 10, 11, st1);
     }
     // ---- Menue von Design 2: links, mit den Zahlen von gerade
     void d2Leiste() {
-        voll({ 0, 0, seiteB, H }, F::seite); zeichen({ 18, 16, 36, 36 }); text(L"SCP-RP-Tool", { 64, 15, seiteB - 74, 20 }, 14, F::text, L_, true); text(L"Version " + weit(VERSION_TEXT), { 64, 34, seiteB - 74, 17 }, 12, F::matt); const Bereich jetzt1 = abschnitt(); const int of = offene(); const auto w1 = werteAus(alle(), L"", L"", waffenAlle()); float y = 72; int g1 = 0; const float h = std::clamp((H - 72 - 90 - 3 * 14) / 12, 28.f, 38.f);
+        voll({ 0, 0, seiteB, H }, F::seite); zeichen({ 18, 16, 36, 36 }); text(L"SCP-RP-Tool", { 64, 15, seiteB - 74, 20 }, 14, F::text, L_, true); text(L"Version " + weit(VERSION_TEXT), { 64, 34, seiteB - 74, 17 }, 12, F::matt); const Bereich jetzt1 = abschnitt(); const int of = offene(); const auto w1 = werteAus(alle(), L"", L"", waffenAlle()); float y = 72; int g1 = 0; const float h = std::clamp((H - 72 - 90 - 3 * 14) / 13, 28.f, 38.f);
         for (auto& e : eintraege()) {
             if (e.gruppe != g1) { if (e.gruppe < 4) y += 14; g1 = e.gruppe; } const R4 q{ 0, y, seiteB, h }; const bool an = e.b == jetzt1; if (an) voll(q, F::gelb); else if (drauf(q)) voll(q, F::ueber, .06f); std::wstring w; bool rot1 = false;
             if (e.b == B_Karte) { if (const auto zo = kartenZone(); zo) w = *zo; } else if (e.b == B_Chancen && w1.n) w = prozent((double)w1.fund / w1.n); else if (e.b == B_Verlauf && w1.n) { rot1 = of > 0; w = of ? z(of) + L" offen" : z(w1.n); } else if (e.b == B_Spick) w = z((int)spick::scps().size()) + L" SCPs"; else if (e.b == B_Mitlesen) w = leser.pause ? L"Pause" : L"an"; else if (e.b == B_Wege && !wege.empty()) w = z((int)wege.size());
