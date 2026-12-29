@@ -27,6 +27,9 @@ EINMAL EINRICHTEN
   Dann kennt das Tool deine Position.
 - GMod im Fenster oder randlos spielen.
   Sonst siehst du die Felder über dem Spiel nicht.
+- Tipp: Trag in Steam bei GMod die Startoption -condebug ein.
+  Rechtsklick auf Garry's Mod > Eigenschaften > Startoptionen.
+  Dann liest das Tool Meldungen vom Server Wort für Wort.
 
 
 SO GEHT'S
